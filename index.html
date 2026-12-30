@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marvel Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <p class="brand">✦ COLIBRI GAMES ✦</p>
+
+        <h1>MARVEL</h1>
+
+        <p class="subtitle">TIC TAC TOE</p>
+    </header>
+
+    <main class="game-container">
+
+        <section class="players">
+
+            <div class="player iron-player active" id="playerIron">
+
+                <div class="avatar iron-avatar">
+                    <span>IM</span>
+                </div>
+
+                <div>
+                    <h2>IRON MAN</h2>
+                    <p>JOGADOR 1</p>
+                </div>
+
+                <span class="symbol">X</span>
+
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div class="player cap-player" id="playerCap">
+
+                <div class="avatar cap-avatar">
+                    <span>A</span>
+                </div>
+
+                <div>
+                    <h2>CAPTAIN</h2>
+                    <p>JOGADOR 2</p>
+                </div>
+
+                <span class="symbol">O</span>
+
+            </div>
+
+        </section>
+
+        <section class="game">
+
+            <div class="game-status" id="status">
+                VEZ DO HOMEM DE FERRO!
+            </div>
+
+            <div class="board" id="board">
+
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+
+            </div>
+
+            <div class="result" id="result"></div>
+
+            <button class="restart" id="restart">
+                ↻ NOVA PARTIDA
+            </button>
+
+        </section>
+
+        <section class="scoreboard">
+
+            <div class="score iron-score">
+                <span>IRON MAN</span>
+                <strong id="scoreIron">0</strong>
+            </div>
+
+            <div class="score draw-score">
+                <span>EMPATES</span>
+                <strong id="scoreDraw">0</strong>
+            </div>
+
+            <div class="score cap-score">
+                <span>CAPTAIN</span>
+                <strong id="scoreCap">0</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>✦ ONE BOARD. TWO HEROES. ONE WINNER. ✦</p>
+        <p class="signature">GABI COLIBRI • 2027</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

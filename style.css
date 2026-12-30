@@ -1,0 +1,418 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-x: hidden;
+
+    color: white;
+    font-family: 'Nunito', sans-serif;
+
+    background:
+        radial-gradient(circle at 50% 45%, #482078, transparent 55%),
+        linear-gradient(145deg, #100b35, #1e104a, #100b35);
+}
+
+/* CABEÇALHO */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.brand {
+    color: #ff9ce8;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+h1 {
+    margin: 15px 0;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(30px, 6vw, 55px);
+
+    color: white;
+
+    text-shadow:
+        4px 4px #e73545,
+        7px 7px #5333ba;
+}
+
+.subtitle {
+    color: #ffe36e;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ÁREA DO JOGO */
+
+.game-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(100%, 520px);
+
+    padding: 22px;
+
+    border: 2px solid #a55aff;
+    border-radius: 20px;
+
+    background: #171039e8;
+
+    box-shadow:
+        0 0 25px #8d35e9,
+        inset 0 0 25px #462075;
+}
+
+/* JOGADORES */
+
+.players {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px;
+
+    border: 2px solid #4a3972;
+    border-radius: 12px;
+
+    opacity: .55;
+
+    transition: .3s;
+}
+
+.player.active {
+    opacity: 1;
+    border-color: #ffe36e;
+    box-shadow: 0 0 15px #ffe36e55;
+}
+
+.player h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+}
+
+.player p {
+    margin-top: 5px;
+    font-size: 9px;
+    color: #c9b6ee;
+}
+
+.symbol {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.iron-player .symbol {
+    color: #ff5151;
+}
+
+.cap-player .symbol {
+    color: #5ac9ff;
+}
+
+.versus {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffe36e;
+    font-size: 10px;
+}
+
+/* AVATARES */
+
+.avatar {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 3px solid #171039;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+}
+
+.iron-avatar {
+    background: linear-gradient(135deg, #efc14a, #d92c2c);
+    color: white;
+}
+
+.cap-avatar {
+    background: linear-gradient(135deg, #2875ce, #d52d42);
+    color: white;
+}
+
+/* STATUS */
+
+.game-status {
+    margin-bottom: 18px;
+
+    text-align: center;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 1.8;
+
+    color: #ffe36e;
+    text-shadow: 2px 2px #8e36bd;
+}
+
+/* TABULEIRO */
+
+.board {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+    padding: 8px;
+
+    border: 2px solid #a55aff;
+    border-radius: 15px;
+
+    background: #0d0927;
+
+    box-shadow: 0 0 20px #a55aff55;
+}
+
+.cell {
+    border: 2px solid #533879;
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, #28164f, #171039);
+
+    color: white;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(25px, 8vw, 48px);
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.cell:hover:not(:disabled) {
+    background: #4c2678;
+    border-color: #ffe36e;
+    transform: scale(.97);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.x {
+    color: #ff5151;
+    text-shadow: 0 0 15px #ff3434;
+}
+
+.cell.o {
+    color: #5ac9ff;
+    text-shadow: 0 0 15px #32aaff;
+}
+
+.cell.winner {
+    background: #533078;
+    border-color: #ffe36e;
+    box-shadow: 0 0 18px #ffe36e;
+    animation: winnerPulse .7s infinite alternate;
+}
+
+@keyframes winnerPulse {
+    to {
+        transform: scale(.94);
+    }
+}
+
+/* RESULTADO */
+
+.result {
+    min-height: 35px;
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: #ffe36e;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* BOTÃO */
+
+.restart {
+    display: block;
+
+    margin: 12px auto 0;
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #f13cae, #8e45e8);
+
+    color: white;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #4d237a;
+
+    transition: .2s;
+}
+
+.restart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #4d237a;
+}
+
+/* PLACAR */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.score {
+    padding: 12px 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    align-items: center;
+
+    border: 1px solid #65428f;
+    border-radius: 10px;
+
+    background: #25154a;
+}
+
+.score span {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 6px;
+}
+
+.score strong {
+    font-size: 24px;
+}
+
+.iron-score strong {
+    color: #ff5151;
+}
+
+.draw-score strong {
+    color: #ffe36e;
+}
+
+.cap-score strong {
+    color: #5ac9ff;
+}
+
+/* RODAPÉ */
+
+footer {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #e5d2ff;
+}
+
+.signature {
+    margin-top: 10px;
+    color: #ff9ce8;
+    font-weight: 900;
+}
+
+/* ESTRELAS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+/* CELULAR */
+
+@media (max-width: 450px) {
+
+    .game-container {
+        padding: 14px;
+    }
+
+    .player {
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .player h2 {
+        font-size: 6px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 8px;
+    }
+
+    .symbol {
+        font-size: 16px;
+    }
+
+    .versus {
+        font-size: 8px;
+    }
+
+    .score span {
+        font-size: 5px;
+    }
+}
